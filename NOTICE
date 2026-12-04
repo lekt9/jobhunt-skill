@@ -1,0 +1,14 @@
+JobHunt Skill keeps the matching and tracking ideas from upstream and does not
+add a new licence over that code.
+
+Upstream
+  steefpls/JobHunt
+  https://github.com/steefpls/JobHunt
+
+That repository is a rebuild of Hyde's JobHunt
+  https://github.com/hydrater/jobhunt
+
+Neither tree ships a LICENSE file. This packaging does not add one. The skill
+harness under jobhunt_skill/ is part of the same work and is offered under the
+same terms as the upstream tree. Credit steefpls/JobHunt and Hyde's JobHunt
+when you share it.

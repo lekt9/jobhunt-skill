@@ -1,256 +1,166 @@
-# JobHunt (Windows app)
+# JobHunt Skill
 
-JobHunt finds jobs on Singapore job boards, decides which ones fit you, and for
-each match builds a tailored application package: a Harvard-style resume, a
-cover letter, a match report and a PDF copy of the posting. When you approve a
-package (or turn on auto-submit), it can fill in the application form for you.
-Everything runs on your own PC in a local web page.
+Search Singapore job boards, score the postings against a profile, and prepare each application. A warm search asks LinkedIn, MyCareersFuture, Indeed SG, JobStreet, Greenhouse, Lever, and Ashby at the same time. In the bundled snapshot the slowest search page is **1.2 seconds**, which is how long the batch waits. The seven recorded calls add up to about 4.4 seconds.
 
-## Credit
+```sh
+python3 -m jobhunt_skill demo
+```
 
-This is a rebuild of **Hyde's JobHunt** (https://github.com/hydrater/jobhunt),
-a Claude Code skills project. The good ideas are his: the one-job-at-a-time
-hunt loop, the Harvard resume and cover-letter templates, the match report, and
-the honesty rules (never invent experience, never make up answers to screening
-questions, only count a job as Applied after a real confirmation screen).
-The original repository has no licence file, so ask Hyde before sharing this
-rebuild publicly.
+No install beyond Python 3.10 is required for that replay. It prints the recorded times, the scores, and the exact application body it would send. Nothing is submitted.
 
-## What changed from the original
+| Source | Recorded search | What a warm call returns |
+| --- | ---: | --- |
+| Greenhouse | 320 ms | Board `jobs[]` |
+| MyCareersFuture | 380 ms | Public search JSON |
+| Lever | 410 ms | Postings JSON |
+| Ashby | 460 ms | Job-board JSON |
+| JobStreet | 740 ms | Singapore cards, newest first |
+| LinkedIn | 880 ms | Public guest job cards |
+| Indeed SG | 1,200 ms | Singapore search cards, decoys dropped |
 
-| Original | This version |
-|---|---|
-| One reused password in plain text in `credentials.txt`, read into the AI's context | Keys and passwords live in **Windows Credential Manager**, entered on the Accounts page. The AI only sees login *names*; the app types the values itself, only into real password boxes, and only on the sites you allow. Page text that echoes a secret is blanked before the AI sees it. |
-| Job-site text could steer the AI (prompt injection) | Everything from the web is fenced off as untrusted data in every prompt. The AI can act only through a small set of form-filling tools: no shell, no file access, uploads limited to this job's resume and cover letter. |
-| One huge Claude Code session re-reading whole page snapshots | Plain Python code searches the boards and extracts clean posting text. Each AI call is a fresh, short request (judge, tailor, company summary, or one apply step), with token and dollar caps per job and per run, and the cost shown per job. |
-| Needed Claude Code, Node and a hand-run `npm install` (and the README didn't match the package files) | No Claude Code and no Node. `setup.bat` installs everything into this folder. The AI is called over HTTP with your own key (OpenCode Go by default; OpenRouter, Anthropic or any OpenAI-compatible endpoint also work). |
-| `applications.csv` edited by the AI | A SQLite tracker that only code writes, with **Export CSV** on the Dashboard. |
-| Outputs scattered across folders | One folder per job, browsable from the Dashboard. |
-| Auto-applied by default | **Draft mode by default**: nothing is sent until you press *Approve & apply*. |
+Those milliseconds are stored on the fixture so the shape of a parallel search is visible. This repository did not measure a live node. The upstream app waited 4–9 seconds between page loads, so the same seven pages were paced one after another.
+
+Powered by [Unbrowse](https://unbrowse.ai).
+
+## Quickstart
+
+```sh
+python3 -m jobhunt_skill demo
+python3 -m jobhunt_skill search "python backend" --fixture fixtures/sg-example-2026-12-04
+python3 -m jobhunt_skill match "python backend" --fixture fixtures/sg-example-2026-12-04
+python3 -m jobhunt_skill apply "python backend" --fixture fixtures/sg-example-2026-12-04
+python3 -m jobhunt_skill learn --dry-run
+```
+
+`apply` is a dry run. It prints the `unbrowse_do` arguments and stops. `--dry-run` prints the planned calls and does not start a process. `--json` switches the printout to JSON.
 
 ## Install
 
-1. Unzip the folder anywhere (for example `Documents\JobHunt`).
-2. Double-click **`setup.bat`**. It:
-   - finds Python 3.11 or newer (if there is none it offers to install Python 3.12 with `winget`),
-   - creates `.venv\` here and installs the exact package versions in `requirements.txt`,
-   - downloads the Chromium browser JobHunt uses into `.browsers\` (about 700 MB on disk).
+Python 3.10 or newer. The harness uses the standard library.
 
-   You can run it again at any time; it only fixes what's missing.
-3. Double-click **`run.bat`**. Your browser opens at http://127.0.0.1:8765.
-   Keep the black window open while you use JobHunt and close it to stop.
-   Closed the browser tab? Double-click `run.bat` again: it opens the JobHunt
-   that's already running.
+The live path needs a local Unbrowse node (Node 20.3+), then a one-time grant so `unb mcp --agent first` can sign calls. The grant never prints the token, and the token is not stored in this repo.
 
-### Updates
-
-`run.bat` checks GitHub each time it starts and, when there is a newer version,
-copies it in before JobHunt opens. Your `data\` folder (profile, CVs, tracker,
-job folders, logins), `.venv\` and `.browsers\` are never touched. When the
-package list changes it reinstalls the packages too. Offline, it just starts the
-version you have. To turn updates off, set the environment variable
-`JOBHUNT_NO_UPDATE=1`. A copy cloned with git updates the same way.
-
-You can see it happen in the app:
-
-- After an update, a green **JobHunt was updated: what's new** box lists the
-  changes until you press *Got it*.
-- The sidebar shows the version you're on and when JobHunt last checked for updates
-  (or that it couldn't, when offline).
-- While JobHunt runs it checks again every few hours. When a newer version is out,
-  a **Restart & update** button closes JobHunt, installs it and opens it again.
-- A running JobHunt is never updated under itself: a second `run.bat` just opens it.
-
-### The AI key
-
-- If a file called `opencode_key.txt` sits next to `run.bat`, JobHunt moves the
-  key into Windows Credential Manager the first time it starts, sets OpenCode Go
-  with the `deepseek-v4.1-flash` model, and **deletes the file**. Settings then
-  shows "OpenCode Go key: set", with a Replace button.
-- Otherwise, paste a key on the **Accounts** page.
-
-The key is never written to a file by JobHunt, never shown on any page, and
-never sent to the AI as text.
-
-## Using it
-
-1. **Profile**: upload your past CVs (PDF, Word, text) and click *Build my
-   profile with AI*, or type it in. Check it carefully: the AI uses only facts from here.
-   Fill in the **Screening answers** too (work authorisation, notice period,
-   expected salary...): forms are answered from these exactly, and a question you
-   left empty sends the job to you as *Needs you*. Your expected salary is also the
-   hunt's salary floor: postings that state a lower range are skipped.
-   Contact details, screening answers and the profile text are saved together by one
-   *Save profile* button, and JobHunt asks before you leave a page with unsaved changes.
-2. **Scope**: the search words to type into job sites, words to skip outright
-   (for example *intern*), and a free-text description of what you want and what
-   to avoid. A guide next to the box says what helps the AI decide; press
-   *Draft from my profile* to have the AI write a first version from your Profile,
-   then check it.
-3. **Accounts**: click a site to open JobHunt's browser and log in yourself
-   (Singpass, 2FA and captchas are fine, because it is you doing it). When you close
-   the window, JobHunt checks each site and shows **Logged in** or **Not logged in**
-   next to it (*Check again* re-checks; the sign-in can expire). Optionally
-   save application-site logins (Workday and similar) with the sites each one may
-   be used on (required). There is no Google login on purpose: the browser that
-   fills in forms should not be signed in to your email.
-4. **Hunt**: pick how many jobs and which sites, then *Start*. Until your AI key,
-   Profile and Scope are done, Start is greyed out and the page lists what's missing.
-   The first hunt has the **Practice board** ticked: it is a fake job board and application
-   site built into the app. After a practice hunt, JobStreet and LinkedIn are ticked;
-   once you pick sites yourself, your choice is kept. The estimate shows tokens, cost and expected speed before you start.
-   When a hunt finishes, the Hunt page says what it found and how many packages are
-   waiting for your approval (the browser tab shows that number too).
-   **Build from a link** (below the hunt) builds the package for one job you found yourself: paste its
-   JobStreet, LinkedIn, MyCareersFuture or Indeed link, or a company careers page. It runs the hunt's fit check
-   (the match report says how well it fits, and builds it even when it says it doesn't), then the usual package,
-   company summary and market pay, and opens the job when it's done. A page behind a login or a robot check: paste
-   the job's text with its company and title instead, and no page is loaded. Indeed shows a job's own page only
-   when you're logged in to Indeed on Accounts. A job you already have is opened, not built twice.
-5. **Dashboard**: every package, with the ones waiting for your approval at the top,
-   each with a one-line note on the company (what it does, where, how big).
-   Open one to see the company summary first, preview the PDFs and match report, approve it, open its folder, or set
-   Interview / Offer / Rejected. A job in Offer has **Accepted** and **Turned it down**, and a box for the pay,
-   start date and answer-by date. A job marked **Needs you** says why JobHunt stopped,
-   links to the fix (a missing screening answer, a login, a cap) and, where it can,
-   offers *Try again*. The Notes box is yours; what JobHunt did is listed under it.
-   **Make Word copies** (under Files) saves the resume and cover letter as `.docx` for sending or editing
-   yourself (no AI). JobHunt itself always sends the PDFs; changes made in Word don't reach them, and Word may
-   break lines or pages a little differently, so check a copy before you send it.
-
-### Job folder layout
-
-```
-data\jobs\2026-10-13_Lumen-Analytics_Backend-Software-Engineer-Python\
-    posting.pdf            the posting as captured
-    resume.pdf             tailored resume      (resume.html = editable source)
-    cover_letter.pdf       tailored cover letter (cover_letter.html)
-    match_report.md        requirement-by-requirement audit, gaps, score
-    company.md             the company summary and the pages it came from
-    apply_confirmation.pdf only after a confirmed submission
-    resume.docx, cover_letter.docx   Word copies, only when you press Make Word copies
+```sh
+npm install -g unbrowse
+unbrowse start
+unb grant first
 ```
 
-Edit `resume.html` or `cover_letter.html` in Notepad, then press *Rebuild PDFs*
-on the job page.
+The desktop app does the same job: leave the node on `http://127.0.0.1:7788` and approve the agent from the Agents screen. Downloads are on the [Unbrowse releases](https://github.com/unbrowse-ai/unbrowse/releases).
 
-Everything personal (profile, CVs, tracker, job folders, browser profile) is in
-`data\`. Back that folder up to keep your history.
+Then, from this repo:
 
-### Sites
-
-| Site | How | Status |
-|---|---|---|
-| Practice board | built in | fully tested |
-| MyCareersFuture | public job-search API | search tested live (Oct 2026). Applying needs Singpass, so these jobs are handed to you. |
-| JobStreet | reads pages in the browser | search, postings and salaries tested live (Oct 2026). A search card whose pay tops out below your expected salary is skipped without opening it. |
-| LinkedIn | public guest job pages | search and postings tested live without logging in (Oct 2026). LinkedIn often answers "too many requests" (HTTP 429): the hunt waits 45 seconds and tries once more. If LinkedIn shows a sign-in wall, the hunt skips it for that run. |
-| Indeed | reads the search page in the browser, then clicks each job card to read its description | search and descriptions tested live without logging in (Oct 2026). Logged out you get page 1 (15 newest jobs) per keyword; logging in to Indeed on the Accounts page allows more pages. Indeed turns away hidden browsers, so with Indeed ticked the hunt's browser opens as a minimized window. If Indeed shows "Verify you are human", the hunt skips Indeed for that run and says how to tick it yourself (Accounts → Log in next to Indeed). A job whose Apply button leaves Indeed ("Apply on company site") opens the company's own page from Open apply page (Open posting stays the Indeed page); one Indeed got from MyCareersFuture opens its MyCareersFuture page and is handed to you, like any MyCareersFuture job. Jobs saved before Oct 16, 2026 keep the Indeed link. |
-
-Pacing: 4–9 seconds between page loads and at most 15 applications per hour
-per site by default (Settings).
-
-### Company summaries
-
-Every package starts with a short summary of the company at the top of its job page:
-what it does, its industry, where the job is, where the company's office is, where
-it is headquartered, how big it is, how it is registered, and anything notable. It
-is about the company, written from pages about the company first, and only from
-pages JobHunt read:
-
-- **Singapore's company registry** (ACRA's open data on data.gov.sg, no login or
-  key): registered name, UEN, status, registered office address, registered business
-  activity and the date it was registered. The employer's name is looked up exactly,
-  in all its spellings (Pte. Ltd., Pte Ltd, Private Limited...); when no single
-  registered company has that very name, the summary says so instead of picking one.
-- the job board's own company record, where it can be read without logging in:
-  MyCareersFuture's job record (company description, registered business, staff
-  count, workplace address) and JobStreet's company page (website, size, address,
-  overview). LinkedIn's company pages need a login and Indeed's sit behind its human
-  check, so they are never read;
-- the company's own website (its home page and its contact or about page): the one
-  the board or the posting names, the one Wikipedia names, or else the first result
-  of **one web search** (DuckDuckGo) whose address carries the company's name, or
-  finally the company's name with .com.sg, .sg or .com. A site found by search or by
-  name must name the company and Singapore (or its registered postal code or UEN),
-  and is marked "check it is theirs". Websites open in a separate browser with none
-  of your logins, and a website that tries to send JobHunt to your own PC or home
-  network is not read;
-- **Wikipedia**, for larger companies: only an article that is clearly this company,
-  or the group a regional company belongs to ("Applied Materials South East Asia Pte
-  Ltd" reads the article on Applied Materials, marked as its group).
-- the posting itself. *What they do* comes from the posting only when no page about
-  the company described it, and then says **From the job posting**.
-
-**Recruiter postings.** When an agency posts for a client it doesn't name, the summary
-says so honestly: **Posted by** the agency, with facts about the agency itself (from
-the registry and its website), and **Hiring for: unnamed client**, with what the
-posting says about the client, marked as from the posting. The client is never
-described as the agency.
-
-**Where the job is** is the job board's own location field (for example "Kent Ridge,
-Singapore"), credited to the posting.
-
-The AI must quote the exact words behind every fact, and JobHunt checks each quote
-against the page it names: a fact whose quote, numbers or place names aren't on that
-page is left out, so anything the pages don't say shows as **Not found**. A
-headquarters or size must also be called that on the page ("Headquartered in ...",
-"Company size: ..."), so a job's location can't pass for the headquarters. The sources
-are listed under the summary (point at a source mark to see the quoted words).
-
-It costs one small AI call per package on the filter model (counted in the job's AI
-use and in the hunt estimate; about $0.0004 a lookup with the default model), a few
-calls to the registry, the search and Wikipedia, and two to five page loads, paced like
-the hunt. A page or search with a robot check or a sign-in wall is skipped, never
-worked around (a search that shows one is left alone for the rest of the hunt). A
-lookup that fails never holds up or fails the package: the job page says what went
-wrong, and **Look up this company** (or **Refresh**) on the job page tries again. A
-refresh that could read fewer pages than last time (one was blocked, say) keeps the
-fuller summary. Press **Refresh** on an older package to redo its summary with the new
-sources.
-
-## Safety rules the app enforces
-
-- Draft mode by default; auto-submit asks for confirmation.
-- A job is marked **Applied** only when the AI quotes a confirmation message that
-  the code then finds on the page. Anything else becomes **Needs you** with the link.
-- Screening questions are answered by code rules, not AI judgement: if a form asks
-  about work authorisation, sponsorship, notice period, salary, years of experience
-  or relocation and your Profile has no saved answer for it, the run stops as
-  **Needs you**.
-- The applying browser can't open JobHunt's own pages, other local addresses or
-  webmail, and the AI's "go to address" tool only reaches the site the application
-  is on. Saved passwords are typed only on the sites listed for that login.
-- The browser's own password manager and autofill are off, so nothing typed into a
-  form is saved by the browser.
-- Marketing and "share my data" boxes are never ticked.
-- A cheap code check warns in the match report if the resume names an employer or
-  school that isn't in your profile.
-- The web page only answers on 127.0.0.1, accepts form posts only from its own
-  address and port, and runs under a strict Content-Security-Policy (no inline
-  scripts), so text from a job posting can't act on the page.
-
-## For developers
-
-```
-.venv\Scripts\python -m pip install -r requirements-dev.txt
-.venv\Scripts\python -m pytest
+```sh
+python3 -m jobhunt_skill learn
+python3 -m jobhunt_skill search "python backend"
+python3 -m jobhunt_skill match "python backend" --profile profile.md
+python3 -m jobhunt_skill apply "python backend" --profile profile.md
 ```
 
-Every copy updates itself from `main` when `run.bat` starts it, git clones too,
-so in a clone you're changing, set `JOBHUNT_NO_UPDATE=1` or an update will copy
-`main` over your work. Everything pushed to `main` reaches users at their next start.
+`learn` walks each site once, one call at a time, and records it in `.jobhunt/learned.json`. The next search sends the warm URLs together in one `pages` batch (at most 100). A site that is not learned yet is still fetched alone before it joins a batch. Pass `--greenhouse`, `--lever`, and `--ashby` with the board slug you actually want. The default slug is `example-sg`, which is the fictional board in the fixture.
 
-The tests swap Credential Manager for an in-memory keyring and the AI for a
-scripted fake, serve the practice board locally, and run a full draft hunt plus
-Approve & apply in headless Chromium. They check that no secret value reaches a
-prompt, a log line, the tracker or any file.
+To send one application, run `apply` again with `--submit`. The harness prints that job's arguments and waits for you to type `yes`. It then does the next job, and waits again. A session with no terminal refuses `--submit`. There is no flag that confirms every job at once.
 
-Code map (`jobhunt\`): `sites.py` and `extract.py` (crawling), `company.py` and `company_sources.py` (company summaries; `ssic.tsv` is the registry's industry codes, from the Department of Statistics), `prompts.py` (every
-prompt), `llm.py` (HTTP client and spending caps), `hunt.py` (the hunt loop and
-background runner), `applyagent.py` (form filling), `render.py` and `documents\`
-(templates), `db.py` (tracker), `secrets_store.py` and `first_run.py` (keys),
-`login_browser.py` and `login_check.py` (job-site logins and whether they worked),
-`updates.py` (version, update notices and Restart & update; the updating itself is
-`update.py` next to `run.bat`), `web\` (UI), `demo_board.py` (practice site),
-`achievements.py` and `web\static\eggs.js` (a surprise for the user: please don't spoil it).
+## How it works
+
+Job search, job-detail reads, and application submit all go through one stdio client aimed at `unb mcp --agent first`. The client writes one JSON-RPC message per line (`initialize`, then `notifications/initialized`, then `tools/call`). It calls `unbrowse_do` with `goal`, `url`, `pages`, `fields`, `wait_ms`, and, only for a confirmed submit, `inputs`. `fields` is always `["*"]`, because some routes return null data when the field list is missing. `unbrowse_search` takes `query`.
+
+The goal string is stable per site. The query lives in the URL, so a new search replays the route. Learn uses a 120 second wait. A warm batch uses 45 seconds. If a reply is still `how: working`, the client sends the `ask` token back, with `fields` still set.
+
+First visits are serial. The node learns a new site in one shared browser profile, and parallel first-time walks block each other. Detail pages are a second route per site (`linkedin:detail` and the rest). They are serial the first time and batched after that.
+
+| Source | Search URL |
+| --- | --- |
+| MyCareersFuture | `https://www.mycareersfuture.gov.sg/search?search=…&sortBy=new_posting_date&page=0` |
+| LinkedIn | `https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=…&location=Singapore&start=0` |
+| Indeed SG | `https://sg.indeed.com/jobs?q=…&l=Singapore&sort=date` |
+| JobStreet | `https://sg.jobstreet.com/{slug}-jobs/in-Singapore?page=1&sortmode=ListedDate` |
+| Greenhouse | `https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true` |
+| Lever | `https://api.lever.co/v0/postings/{company}?mode=json` |
+| Ashby | `https://api.ashbyhq.com/posting-api/job-board/{board}` |
+
+Matching keeps the upstream hard rules and adds a skill overlap score from 0 to 10. A title on the scope Avoid list is a skip (`intern` also matches `internship`). A stated salary whose monthly top is under the expected salary in `screening.json` is a skip. Yearly pay is divided by 12. Hourly, weekly, and foreign-currency figures are not compared, the same way `jobhunt/extract.py` left them. The default line for a draft is 6.
+
+Screening answers are copied from the profile. A required question with no saved answer, or a question the seven known topics do not cover, becomes Needs you. The harness does not guess, and it does not write a tailored resume. The `notes` field is the profile Summary.
+
+The tracker is `.jobhunt/tracker.db`. A row becomes Applied only after the submit reply contains a confirmation such as "Application submitted". The directory is gitignored.
+
+## Speed demo
+
+```sh
+python3 -m jobhunt_skill demo
+```
+
+Illustrative snapshot packaged on 4 Dec 2026. Companies are fictional. Re-run `search` on a live node before treating a role as open.
+
+```
+Warm search fan-out: 1 pages batch, 7 jobs parsed. The slowest search page in this run is 1,200 ms.
+
+| Score | Decision | Source | Role | Company | Why |
+| ---: | --- | --- | --- | --- | --- |
+| 10 | apply | MyCareersFuture | Backend Engineer (Python) | Northwind Logistics Pte Ltd | Skills in the posting: Python, FastAPI, AWS, Docker. |
+| 9 | apply | Ashby | Backend Engineer | Paper Kite | Skills in the posting: Python, FastAPI, AWS. |
+| 9 | apply | Greenhouse | Senior Backend Engineer | Example SG | Skills in the posting: Python, FastAPI, AWS. |
+| 9 | apply | JobStreet | Backend Engineer (Python) | Kent Ridge Systems | Skills in the posting: Python, FastAPI, AWS. |
+| 9 | apply | LinkedIn | Backend Engineer | Harbourline Payments | Skills in the posting: Python, FastAPI, AWS. |
+| 0 | skip | Indeed SG | Python Engineer | Smallboat Studio | Stated pay tops out at SGD 7,000 a month, under the SGD 8,500 floor. |
+| 0 | skip | Lever | Python Internship | Example SG | Title matches an avoid word (intern). |
+```
+
+The Greenhouse row is the one submit route in the snapshot. `demo` prints its `unbrowse_do` body (`goal`, `url`, `fields`, `inputs`, `wait_ms`) and does not send it. MyCareersFuture stops on Singpass. Ashby stops because Current salary is empty in the sample screening file. LinkedIn, Indeed, and JobStreet stop because those applies need the person's own session.
+
+Side by side, the search batch's recorded wait is the Indeed page at 1,200 ms. A detail batch follows for the postings (280–900 ms each, also side by side once those routes are learned).
+
+## Caveats
+
+- The fixture times are recorded for the demo. They are not a live measurement, and they will not match a cold learn. A first learn of a site is a single call with a 120 second budget, and several of those run one after another on purpose.
+- LinkedIn's public guest search, Indeed's search cards, and JobStreet's cards are what the parsers read. A reply of `how: browse` is reported and left alone. This harness does not drive a browser.
+- MyCareersFuture applications need Singpass. The harness will not submit them.
+- Greenhouse submit uses the documented board application URL. Lever and Ashby use the hosted application page. No partner key, password, cookie, or Singpass secret is placed in the payload or the repo.
+- A salary the posting does not state is not filled in, and it does not silently clear the floor.
+- The score is skill overlap plus the upstream skip rules. It is not the written judgement the Windows app asked a model for, and it does not produce a Harvard resume. That tailoring still lives in `jobhunt/`.
+- Board listings are filtered to the query after the payload returns, because those URLs are the whole board. Keyword sites already carry the query in the URL.
+- `.jobhunt/` can contain your profile's trail in the tracker. It is gitignored. Do not commit it.
+
+## What changed from upstream
+
+This tree is [steefpls/JobHunt](https://github.com/steefpls/JobHunt), itself a rebuild of [Hyde's JobHunt](https://github.com/hydrater/jobhunt). The Windows app is still in `jobhunt/` (`python -m jobhunt`). The skill harness is the path that searches, reads postings, and prepares applications.
+
+| Upstream JobHunt | This skill |
+| --- | --- |
+| Chromium for LinkedIn, JobStreet, and Indeed; `httpx` for MyCareersFuture | `unbrowse_do` for search, detail, and submit. No browser and no HTTP client in the harness. |
+| 4–9 seconds between page loads, sites one after another | Warm sources in one `pages` batch. The fixture's slowest search page is 1.2 s. |
+| A model scores each posting | The same salary-floor and avoid-list rules, plus a skill overlap score, so a demo runs with no model key |
+| Draft mode, Applied only after a confirmation on the page, screening answers never guessed | Same rules. `apply` is a dry run. `--submit` plus a typed `yes` per job. Empty screening answers stay Needs you. |
+| MyCareersFuture, JobStreet, LinkedIn, Indeed | Those four, plus Greenhouse, Lever, and Ashby board routes |
+| SQLite tracker written only by code | A smaller `.jobhunt/tracker.db` with the same Applied / Needs you / Ready / Skipped outcomes |
+
+The upstream repository has no licence file. See `NOTICE`. Credit steefpls/JobHunt and Hyde's JobHunt if you share this.
+
+## Layout
+
+```
+SKILL.md                 agent workflow
+jobhunt_skill/           harness (python3 -m jobhunt_skill)
+  mcp.py                 unb mcp stdio client
+  engine.py              learn, then pages batches, then match and apply
+  adapters.py            per-site parsers
+  score.py               salary floor, avoid list, skill overlap
+  apply.py               payloads and the per-job confirmation gate
+  tracker.py             local SQLite tracker
+fixtures/sg-example-2026-12-04/
+tests/skill/             unittest, fixtures and a fake MCP process
+jobhunt/                 upstream Windows app
+```
+
+## Tests
+
+```sh
+python3 -m unittest discover -s tests/skill -v
+```
+
+The tests parse the fixture, plan the calls, and talk to a fake line-delimited MCP process. They do not open a socket. The upstream Windows tests remain `pytest` and are separate. They still exercise the local app, which is not this harness.
+
+## What this environment did not verify
+
+There is no Unbrowse node and no agent grant here, so the live `unb mcp` path was not executed against a job board. The client was checked against a fake line-delimited MCP process and against `agent-api.json` from unbrowse-ai/unbrowse (`unbrowse_do` args `goal`, `url`, `pages`, `fields`, `wait_ms`, `ask`, `inputs`; `unbrowse_search` takes `query`; `unb mcp` writes one JSON-RPC message per line). Pages were not fetched. Submit was not sent to Greenhouse, Lever, or Ashby. The 320–1,200 ms figures are the fixture's recorded values, printed by `demo`, not a measurement from this machine.

@@ -8,3 +8,5 @@ __pycache__/
 .pytest_cache/
 # a bundled AI key: imported into Credential Manager on first start, then deleted
 opencode_key.txt
+# skill harness state: learned sites and the local tracker (may contain a profile)
+.jobhunt/

@@ -1,0 +1,329 @@
+{
+  "meta": {
+    "label": "Singapore example, 4 Dec 2026",
+    "query": "python backend",
+    "note": "Illustrative snapshot packaged on 4 Dec 2026. Companies and postings are fictional. The milliseconds on each page are recorded so this demo can show a parallel search. They were not measured against a live node."
+  },
+  "pages": {
+    "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=python+backend&location=Singapore&start=0": {
+      "site": "linkedin",
+      "how": "called",
+      "ms": 880,
+      "ok": true,
+      "data": "<li>\n  <div class=\"base-card job-search-card\" data-entity-urn=\"urn:li:jobPosting:4012345678\">\n    <a class=\"base-card__full-link\" href=\"https://www.linkedin.com/jobs/view/backend-engineer-4012345678\"><span class=\"sr-only\">Backend Engineer</span></a>\n    <h3 class=\"base-search-card__title\">Backend Engineer</h3>\n    <h4 class=\"base-search-card__subtitle\">Harbourline Payments</h4>\n    <span class=\"job-search-card__location\">Singapore</span>\n  </div>\n</li>"
+    },
+    "https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/4012345678": {
+      "site": "linkedin",
+      "how": "called",
+      "ms": 640,
+      "ok": true,
+      "data": {
+        "job_id": "4012345678",
+        "title": "Backend Engineer",
+        "company": "Harbourline Payments",
+        "location": "Singapore",
+        "description": "Build Python services with FastAPI, PostgreSQL and AWS. Hybrid in Singapore.",
+        "salary": "SGD 9,500 - 11,000 per month"
+      }
+    },
+    "https://www.mycareersfuture.gov.sg/search?search=python+backend&sortBy=new_posting_date&page=0": {
+      "site": "mycareersfuture",
+      "how": "called",
+      "ms": 380,
+      "ok": true,
+      "data": {
+        "results": [
+          {
+            "uuid": "11111111222233334444555555555555",
+            "title": "Backend Engineer (Python)",
+            "metadata": {
+              "jobDetailsUrl": "https://www.mycareersfuture.gov.sg/job/backend-engineer-python-11111111222233334444555555555555"
+            },
+            "postedCompany": {
+              "name": "Northwind Logistics Pte Ltd"
+            },
+            "address": {
+              "districts": [
+                {
+                  "location": "Islandwide"
+                }
+              ]
+            },
+            "salary": {
+              "minimum": 9000,
+              "maximum": 11000,
+              "type": {
+                "salaryType": "Monthly"
+              }
+            },
+            "description": "<p>Python, FastAPI, PostgreSQL and AWS. Hybrid.</p>",
+            "skills": [
+              {
+                "skill": "Python"
+              },
+              {
+                "skill": "FastAPI"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "https://api.mycareersfuture.gov.sg/v2/jobs/11111111222233334444555555555555": {
+      "site": "mycareersfuture",
+      "how": "called",
+      "ms": 360,
+      "ok": true,
+      "data": {
+        "uuid": "11111111222233334444555555555555",
+        "title": "Backend Engineer (Python)",
+        "metadata": {
+          "jobDetailsUrl": "https://www.mycareersfuture.gov.sg/job/backend-engineer-python-11111111222233334444555555555555"
+        },
+        "postedCompany": {
+          "name": "Northwind Logistics Pte Ltd"
+        },
+        "address": {
+          "districts": [
+            {
+              "location": "Islandwide"
+            }
+          ]
+        },
+        "salary": {
+          "minimum": 9000,
+          "maximum": 11000,
+          "type": {
+            "salaryType": "Monthly"
+          }
+        },
+        "description": "<p>Own Python services on AWS. FastAPI, PostgreSQL, Docker. Five years. Hybrid, Singapore.</p>",
+        "skills": [
+          {
+            "skill": "Python"
+          },
+          {
+            "skill": "FastAPI"
+          },
+          {
+            "skill": "AWS"
+          }
+        ]
+      }
+    },
+    "https://sg.indeed.com/jobs?q=python+backend&l=Singapore&sort=date": {
+      "site": "indeed",
+      "how": "called",
+      "ms": 1200,
+      "ok": true,
+      "data": {
+        "results": [
+          {
+            "jobkey": "c0ffee00c0ffee01",
+            "displayTitle": "Python Engineer",
+            "company": "Smallboat Studio",
+            "formattedLocation": "Singapore",
+            "salarySnippet": {
+              "text": "$6,000 - $7,000 a month"
+            },
+            "indeedApplyEnabled": true
+          },
+          {
+            "jobkey": "a1b2c3d4e5f67890",
+            "displayTitle": "Decoy card",
+            "company": "Ignore",
+            "formattedLocation": "Singapore"
+          }
+        ]
+      }
+    },
+    "https://sg.indeed.com/viewjob?jk=c0ffee00c0ffee01": {
+      "site": "indeed",
+      "how": "called",
+      "ms": 900,
+      "ok": true,
+      "data": {
+        "results": [
+          {
+            "jobkey": "c0ffee00c0ffee01",
+            "displayTitle": "Python Engineer",
+            "company": "Smallboat Studio",
+            "formattedLocation": "Singapore",
+            "salary": "$6,000 - $7,000 a month",
+            "description": "Python scripts. The stated pay is below a typical senior floor."
+          }
+        ]
+      }
+    },
+    "https://sg.jobstreet.com/python-backend-jobs/in-Singapore?page=1&sortmode=ListedDate": {
+      "site": "jobstreet",
+      "how": "called",
+      "ms": 740,
+      "ok": true,
+      "data": {
+        "jobs": [
+          {
+            "id": "9001",
+            "title": "Backend Engineer (Python)",
+            "company": "Kent Ridge Systems",
+            "location": "Raffles Place, Singapore",
+            "salary": "$8,500 - $10,500 per month",
+            "url": "https://sg.jobstreet.com/job/9001",
+            "description": "Python, FastAPI, AWS and PostgreSQL. Hybrid."
+          }
+        ]
+      }
+    },
+    "https://sg.jobstreet.com/job/9001": {
+      "site": "jobstreet",
+      "how": "called",
+      "ms": 510,
+      "ok": true,
+      "data": {
+        "jobs": [
+          {
+            "id": "9001",
+            "title": "Backend Engineer (Python)",
+            "company": "Kent Ridge Systems",
+            "location": "Raffles Place, Singapore",
+            "salary": "$8,500 - $10,500 per month",
+            "url": "https://sg.jobstreet.com/job/9001",
+            "description": "Design Python APIs with FastAPI and AWS. PostgreSQL. Hybrid in Singapore."
+          }
+        ]
+      }
+    },
+    "https://boards-api.greenhouse.io/v1/boards/example-sg/jobs?content=true": {
+      "site": "greenhouse",
+      "how": "called",
+      "ms": 320,
+      "ok": true,
+      "data": {
+        "jobs": [
+          {
+            "id": 401,
+            "title": "Senior Backend Engineer",
+            "company_name": "Example SG",
+            "absolute_url": "https://boards.greenhouse.io/example-sg/jobs/401",
+            "location": {
+              "name": "Singapore"
+            },
+            "content": "<p>Python, FastAPI, PostgreSQL, AWS. Hybrid Singapore.</p>",
+            "salary": "SGD 9,000 - 12,000 per month"
+          }
+        ]
+      }
+    },
+    "https://boards-api.greenhouse.io/v1/boards/example-sg/jobs/401": {
+      "site": "greenhouse",
+      "how": "called",
+      "ms": 300,
+      "ok": true,
+      "data": {
+        "id": 401,
+        "title": "Senior Backend Engineer",
+        "company_name": "Example SG",
+        "absolute_url": "https://boards.greenhouse.io/example-sg/jobs/401",
+        "location": {
+          "name": "Singapore"
+        },
+        "content": "<p>Python services on AWS with FastAPI and PostgreSQL. Five years. Hybrid, Singapore.</p>",
+        "salary": "SGD 9,000 - 12,000 per month",
+        "questions": [
+          {
+            "label": "Work authorisation",
+            "required": true
+          },
+          {
+            "label": "Notice period",
+            "required": true
+          },
+          {
+            "label": "Expected salary",
+            "required": true
+          }
+        ]
+      }
+    },
+    "https://api.lever.co/v0/postings/example-sg?mode=json": {
+      "site": "lever",
+      "how": "called",
+      "ms": 410,
+      "ok": true,
+      "data": [
+        {
+          "id": "lev-intern",
+          "text": "Python Internship",
+          "categories": {
+            "location": "Singapore",
+            "commitment": "Intern"
+          },
+          "hostedUrl": "https://jobs.lever.co/example-sg/lev-intern",
+          "descriptionPlain": "A Python internship for students. Unpaid stipend is not offered; this is an intern title.",
+          "company": "Example SG"
+        }
+      ]
+    },
+    "https://jobs.lever.co/example-sg/lev-intern": {
+      "site": "lever",
+      "how": "called",
+      "ms": 280,
+      "ok": true,
+      "data": {
+        "id": "lev-intern",
+        "text": "Python Internship",
+        "categories": {
+          "location": "Singapore",
+          "commitment": "Intern"
+        },
+        "hostedUrl": "https://jobs.lever.co/example-sg/lev-intern",
+        "descriptionPlain": "Python internship. Students only.",
+        "company": "Example SG"
+      }
+    },
+    "https://api.ashbyhq.com/posting-api/job-board/example-sg": {
+      "site": "ashby",
+      "how": "called",
+      "ms": 460,
+      "ok": true,
+      "data": {
+        "jobs": [
+          {
+            "id": "ash-9",
+            "title": "Backend Engineer",
+            "location": "Singapore",
+            "jobUrl": "https://jobs.ashbyhq.com/example-sg/ash-9",
+            "descriptionPlain": "Python, FastAPI and AWS. Hybrid Singapore.",
+            "compensation": {
+              "compensationTierSummary": "SGD 10,000 per month"
+            },
+            "company": "Paper Kite"
+          }
+        ]
+      }
+    },
+    "https://jobs.ashbyhq.com/example-sg/ash-9": {
+      "site": "ashby",
+      "how": "called",
+      "ms": 340,
+      "ok": true,
+      "data": {
+        "id": "ash-9",
+        "title": "Backend Engineer",
+        "location": "Singapore",
+        "jobUrl": "https://jobs.ashbyhq.com/example-sg/ash-9",
+        "descriptionPlain": "Python, FastAPI, PostgreSQL and AWS. Hybrid in Singapore.",
+        "compensation": {
+          "compensationTierSummary": "SGD 10,000 per month"
+        },
+        "questions": [
+          {
+            "label": "Current salary",
+            "required": true
+          }
+        ],
+        "company": "Paper Kite"
+      }
+    }
+  }
+}
