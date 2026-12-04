@@ -10,3 +10,4 @@ __pycache__/
 opencode_key.txt
 # skill harness state: learned sites and the local tracker (may contain a profile)
 .jobhunt/
+.granthunt/

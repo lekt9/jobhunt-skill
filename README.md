@@ -137,18 +137,27 @@ This tree is [steefpls/JobHunt](https://github.com/steefpls/JobHunt), itself a r
 
 The upstream repository has no licence file. See `NOTICE`. Credit steefpls/JobHunt and Hyde's JobHunt if you share this.
 
+## GrantHunt Skill
+
+Sibling harness for grants, cloud credits, fellowships, hackathons, and launch directories. The intended project is [Unbrowse](https://unbrowse.ai). The offline demo uses a fictional project so it does not invent Unbrowse's traction.
+
+```sh
+python3 -m granthunt_skill demo
+```
+
+`apply` prints the draft and does not send it. A real send needs `--submit` and a typed `yes` for that one application. Fees, equity, government ID, CAPTCHA, 2FA, and a sign-in are left for the person. The workflow, the answer bank, and the source list are in `GRANTHUNT.md`. A starter profile with only public Unbrowse facts is `examples/unbrowse/`.
+
 ## Layout
 
 ```
-SKILL.md                 agent workflow
-jobhunt_skill/           harness (python3 -m jobhunt_skill)
-  mcp.py                 unb mcp stdio client
-  engine.py              learn, then pages batches, then match and apply
-  adapters.py            per-site parsers
-  score.py               salary floor, avoid list, skill overlap
-  apply.py               payloads and the per-job confirmation gate
-  tracker.py             local SQLite tracker
+SKILL.md                 JobHunt agent workflow
+GRANTHUNT.md             GrantHunt agent workflow
+jobhunt_skill/           job harness (python3 -m jobhunt_skill)
+  mcp.py                 unb mcp stdio client, shared with GrantHunt
+granthunt_skill/         grant harness (python3 -m granthunt_skill)
 fixtures/sg-example-2026-12-04/
+fixtures/grants-example-2026-12-04/
+examples/unbrowse/       starter answer bank, public facts only
 tests/skill/             unittest, fixtures and a fake MCP process
 jobhunt/                 upstream Windows app
 ```
@@ -159,8 +168,8 @@ jobhunt/                 upstream Windows app
 python3 -m unittest discover -s tests/skill -v
 ```
 
-The tests parse the fixture, plan the calls, and talk to a fake line-delimited MCP process. They do not open a socket. The upstream Windows tests remain `pytest` and are separate. They still exercise the local app, which is not this harness.
+The tests parse the fixtures, plan the calls, and talk to a fake line-delimited MCP process. They do not open a socket. The upstream Windows tests remain `pytest` and are separate. They still exercise the local app, which is not this harness.
 
 ## What this environment did not verify
 
-There is no Unbrowse node and no agent grant here, so the live `unb mcp` path was not executed against a job board. The client was checked against a fake line-delimited MCP process and against `agent-api.json` from unbrowse-ai/unbrowse (`unbrowse_do` args `goal`, `url`, `pages`, `fields`, `wait_ms`, `ask`, `inputs`; `unbrowse_search` takes `query`; `unb mcp` writes one JSON-RPC message per line). Pages were not fetched. Submit was not sent to Greenhouse, Lever, or Ashby. The 320–1,200 ms figures are the fixture's recorded values, printed by `demo`, not a measurement from this machine.
+There is no Unbrowse node and no agent grant here, so the live `unb mcp` path was not executed against a job board or a grant site. The client was checked against a fake line-delimited MCP process and against `agent-api.json` from unbrowse-ai/unbrowse (`unbrowse_do` args `goal`, `url`, `pages`, `fields`, `wait_ms`, `ask`, `inputs`; `unbrowse_search` takes `query`; `unb mcp` writes one JSON-RPC message per line). Job pages were not fetched. Submit was not sent to Greenhouse, Lever, or Ashby, or to any grant program. The 320–1,200 ms job figures and the 300–880 ms grant figures are the fixtures' recorded values, printed by `demo`, not a measurement from this machine. GrantHunt's program URLs were read as public pages on 4 Dec 2026, and the Devpost rows in that fixture are a slice of the public hackathon JSON from that day.

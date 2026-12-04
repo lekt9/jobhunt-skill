@@ -1,0 +1,574 @@
+{
+  "meta": {
+    "label": "Grant programs, 4 Dec 2026",
+    "note": "Illustrative snapshot packaged on 4 Dec 2026. Harbor Relay is fictional. The program URLs are real public pages checked that day. The Devpost rows are three of the six open online hackathons the public JSON returned for this query; they were not rechecked after that. Re-run search on a live node before treating a program or a hackathon as open. Nothing was submitted. The milliseconds are packaged with the snapshot. They are not a measurement from this machine.",
+    "query": "ai developer tools",
+    "as_of": "2026-12-04"
+  },
+  "pages": {
+    "https://macrogrants.com/": {
+      "site": "macrogrants",
+      "how": "called",
+      "ms": 300,
+      "data": {
+        "programs": [
+          {
+            "id": "macrogrants",
+            "name": "macrogrants",
+            "url": "https://macrogrants.com/",
+            "kind": "grant",
+            "amount": "$500 to $25,000",
+            "deadline": "",
+            "eligibility": "California nonprofit, 501(c)(3) pending. Grants typically $500 to $25,000. They say a decision takes a day or two. No application form. They fund science, education, and public-benefit projects. They can't fund for-profit initiatives from the nonprofit.",
+            "text": "macrogrants funds projects quickly and says it will also help with the work. The page offers to match for-profit initiatives with people who can give without the deduction.",
+            "alternate_path": "They can't fund for-profit initiatives from the nonprofit, and they say they will match those with people who can give without the deduction.",
+            "excludes": [
+              "for-profit"
+            ],
+            "send_via": "Email team@macrogrants.com or text (415) 516-3509. There is no application form.",
+            "questions": [
+              {
+                "topic": "description",
+                "label": "Short description of what you want to do",
+                "required": true
+              },
+              {
+                "topic": "use_of_funds",
+                "label": "Rough budget",
+                "required": false
+              },
+              {
+                "topic": "website",
+                "label": "Link to something you have built",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "claudestronomy",
+            "name": "Claudestronomy",
+            "url": "https://macrogrants.com/",
+            "kind": "grant",
+            "amount": "$50,000, plus compute and model credits",
+            "deadline": "",
+            "eligibility": "Grant program on the macrogrants page for people using AI agents for astronomical research on public sky data. The page says it is open to anyone, from first-timers to professional astronomers. Same nonprofit limit: for-profit initiatives are not funded from macrogrants.",
+            "text": "Claudestronomy is the astronomy program on https://macrogrants.com/.",
+            "excludes": [
+              "for-profit"
+            ],
+            "send_via": "Email team@macrogrants.com or text (415) 516-3509. There is no application form.",
+            "questions": [
+              {
+                "topic": "description",
+                "label": "Short description of what you want to do",
+                "required": true
+              },
+              {
+                "topic": "use_of_funds",
+                "label": "Rough budget",
+                "required": false
+              },
+              {
+                "topic": "website",
+                "label": "Link to something you have built",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "unemployment-labs",
+            "name": "Unemployment Labs",
+            "url": "https://macrogrants.com/",
+            "kind": "grant",
+            "amount": "No published amount",
+            "deadline": "",
+            "eligibility": "Research group in formation on the macrogrants page. Invite only. Generally self-funded. The page says some projects are backed with money, compute, and introductions.",
+            "text": "Unemployment Labs is listed as invite only.",
+            "invite_only": true,
+            "excludes": [
+              "for-profit"
+            ],
+            "send_via": "Email team@macrogrants.com or text (415) 516-3509. There is no application form.",
+            "questions": [
+              {
+                "topic": "description",
+                "label": "Short description of what you want to do",
+                "required": true
+              },
+              {
+                "topic": "use_of_funds",
+                "label": "Rough budget",
+                "required": false
+              },
+              {
+                "topic": "website",
+                "label": "Link to something you have built",
+                "required": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "https://www.mercatus.org/emergent-ventures": {
+      "site": "emergent",
+      "how": "called",
+      "ms": 640,
+      "data": {
+        "programs": [
+          {
+            "id": "emergent-ventures",
+            "name": "Emergent Ventures",
+            "url": "https://www.mercatus.org/emergent-ventures",
+            "kind": "fellowship",
+            "amount": "No published range. Funding is project specific.",
+            "deadline": "",
+            "eligibility": "Fellowship and grant program at the Mercatus Center. Applicants must be at least 13 years old. The form says a profit is allowed. No deadline is published on the program page. The page says Emergent Ventures no longer accepts AI-written applications, other than proofreading. The form keeps submit disabled until a CAPTCHA is completed: https://mercatus.tfaforms.net/5099527",
+            "text": "Low-overhead fellowship and grant program. One application per person and project.",
+            "questions": [
+              {
+                "topic": "one_liner",
+                "label": "How do you describe your idea in a tweet?",
+                "required": true
+              },
+              {
+                "topic": "description",
+                "label": "Tell us about your proposal",
+                "required": true
+              },
+              {
+                "topic": "personal_story",
+                "label": "Personal story",
+                "required": true
+              },
+              {
+                "topic": "mainstream_view",
+                "label": "One mainstream view you agree with",
+                "required": true
+              },
+              {
+                "topic": "location",
+                "label": "Where are you physically located most of the time?",
+                "required": true
+              },
+              {
+                "topic": "age",
+                "label": "Confirm the applicant is at least 13",
+                "required": true
+              },
+              {
+                "topic": "use_of_funds",
+                "label": "Ballpark budget",
+                "required": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "https://devpost.com/api/hackathons?search=ai+developer+tools&status%5B%5D=open&challenge_type%5B%5D=online&per_page=20": {
+      "site": "devpost",
+      "how": "called",
+      "ms": 420,
+      "data": {
+        "meta": {
+          "total_count": 6,
+          "per_page": 20,
+          "stored": 3
+        },
+        "hackathons": [
+          {
+            "id": 31907,
+            "title": "Build Your First AI App",
+            "url": "https://build-your-first-ai-app.devpost.com/",
+            "organization_name": "Yasir Insights",
+            "open_state": "open",
+            "time_left_to_submission": "5 days left",
+            "submission_period_dates": "Oct 27 - Dec 09, 2026",
+            "prize_amount": "$<span data-currency-value>0</span>",
+            "invite_only": false,
+            "start_a_submission_url": "https://build-your-first-ai-app.devpost.com/challenges/start_a_submission",
+            "displayed_location": {
+              "icon": "globe",
+              "location": "Online"
+            },
+            "themes": [
+              {
+                "id": 19,
+                "name": "Education"
+              },
+              {
+                "id": 6,
+                "name": "Machine Learning/AI"
+              },
+              {
+                "id": 25,
+                "name": "Web"
+              }
+            ]
+          },
+          {
+            "id": 31886,
+            "title": "Build with AI - PICO Space Program",
+            "url": "https://pico-space-program.devpost.com/",
+            "organization_name": "XR Bootcamp",
+            "open_state": "open",
+            "time_left_to_submission": "about 2 months left",
+            "submission_period_dates": "Nov 18, 2026 - Feb 01, 2027",
+            "prize_amount": "$<span data-currency-value>51,000</span>",
+            "invite_only": false,
+            "start_a_submission_url": "https://pico-space-program.devpost.com/challenges/start_a_submission",
+            "displayed_location": {
+              "icon": "globe",
+              "location": "Online"
+            },
+            "themes": [
+              {
+                "id": 5,
+                "name": "AR/VR"
+              },
+              {
+                "id": 6,
+                "name": "Machine Learning/AI"
+              },
+              {
+                "id": 25,
+                "name": "Web"
+              }
+            ]
+          },
+          {
+            "id": 32079,
+            "title": "Learn AR with SPECS",
+            "url": "https://learn-specs.devpost.com/",
+            "organization_name": "Devpost",
+            "open_state": "open",
+            "time_left_to_submission": "3 days left",
+            "submission_period_dates": "Nov 10 - Dec 07, 2026",
+            "prize_amount": "$<span data-currency-value>2,500</span>",
+            "invite_only": false,
+            "start_a_submission_url": "https://learn-specs.devpost.com/challenges/start_a_submission",
+            "displayed_location": {
+              "icon": "globe",
+              "location": "Online"
+            },
+            "themes": [
+              {
+                "id": 5,
+                "name": "AR/VR"
+              },
+              {
+                "id": 18,
+                "name": "Design"
+              },
+              {
+                "id": 6,
+                "name": "Machine Learning/AI"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "https://cloud.google.com/startup": {
+      "site": "google",
+      "how": "called",
+      "ms": 380,
+      "data": {
+        "programs": [
+          {
+            "id": "google-startups",
+            "name": "Google for Startups Cloud Program",
+            "url": "https://cloud.google.com/startup",
+            "kind": "credits",
+            "amount": "Up to $350,000 in Google Cloud credits (Start tier $2,000; funded tiers $200,000 to $350,000). Credits, not cash.",
+            "deadline": "",
+            "eligibility": "Google for Startups Cloud Program. Cloud credits for AI startups. The Start tier is for startups founded in the past 2 years with a working MVP. Funded tiers are described as Pre-Seed to Series A. The page says it cannot accept nonprofits, government entities, schools, dev shops, consultancies, or agencies. A Google Cloud billing account and sign-in are required.",
+            "text": "Credits for AI startups on Google Cloud. Not a cash grant.",
+            "excludes": [
+              "nonprofit",
+              "government"
+            ],
+            "questions": [
+              {
+                "topic": "website",
+                "label": "Website",
+                "required": true
+              },
+              {
+                "topic": "email",
+                "label": "Business email",
+                "required": true
+              },
+              {
+                "topic": "description",
+                "label": "What the company does",
+                "required": true
+              },
+              {
+                "topic": "stage",
+                "label": "Stage",
+                "required": true
+              },
+              {
+                "topic": "funding",
+                "label": "Funding",
+                "required": true
+              },
+              {
+                "topic": "billing_account",
+                "label": "Google Cloud billing account ID",
+                "required": true
+              },
+              {
+                "topic": "mvp",
+                "label": "Working MVP",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "https://aws.amazon.com/startups/credits/": {
+      "site": "aws",
+      "how": "called",
+      "ms": 360,
+      "data": {
+        "programs": [
+          {
+            "id": "aws-activate",
+            "name": "AWS Activate",
+            "url": "https://aws.amazon.com/startups/credits/",
+            "kind": "credits",
+            "amount": "Up to $200,000 in AWS credits (self-funded tier up to $5,000; portfolio tier up to $200,000 with a provider Org ID). Credits, not cash.",
+            "deadline": "",
+            "eligibility": "AWS Activate credits for startups. Pre-Series B, founded in the last 10 years, and an AWS account on a paid plan. The page also describes further credits for AI startups. Applying needs an AWS Builder ID, which is a sign-in.",
+            "text": "Promotional AWS credits. The self-funded tier and the portfolio tier are different amounts.",
+            "questions": [
+              {
+                "topic": "description",
+                "label": "Product",
+                "required": true
+              },
+              {
+                "topic": "stage",
+                "label": "Funding stage",
+                "required": true
+              },
+              {
+                "topic": "funding",
+                "label": "Funding status",
+                "required": true
+              },
+              {
+                "topic": "website",
+                "label": "Website",
+                "required": true
+              },
+              {
+                "topic": "aws_account",
+                "label": "AWS Builder ID",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "https://www.nvidia.com/en-us/startups/": {
+      "site": "nvidia",
+      "how": "called",
+      "ms": 510,
+      "data": {
+        "programs": [
+          {
+            "id": "nvidia-inception",
+            "name": "NVIDIA Inception",
+            "url": "https://www.nvidia.com/en-us/startups/",
+            "kind": "credits",
+            "amount": "No published credit amount. The program is free and includes cloud credits.",
+            "deadline": "None. NVIDIA says the program has no deadlines.",
+            "eligibility": "NVIDIA Inception is a free program for AI startups. It includes cloud credits. The page says the program doesn't have application fees, membership fees, or equity requirements. Members must be officially incorporated, less than 10 years old, keep a working website, be operated by at least one founder, and have a clear NVIDIA use case. Not for consultancies, cryptocurrency companies, cloud providers, resellers, or public companies. Applying needs a sign-in.",
+            "text": "Free startup program with cloud credits. No figure is published on the program page.",
+            "questions": [
+              {
+                "topic": "description",
+                "label": "What the company does",
+                "required": true
+              },
+              {
+                "topic": "website",
+                "label": "Website",
+                "required": true
+              },
+              {
+                "topic": "incorporation",
+                "label": "Incorporated",
+                "required": true
+              },
+              {
+                "topic": "founded",
+                "label": "Year founded",
+                "required": true
+              },
+              {
+                "topic": "nvidia_use",
+                "label": "NVIDIA use case",
+                "required": true
+              },
+              {
+                "topic": "name",
+                "label": "Primary contact",
+                "required": true
+              },
+              {
+                "topic": "second_contact",
+                "label": "Second contact",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "https://www.producthunt.com/launch": {
+      "site": "producthunt",
+      "how": "called",
+      "ms": 880,
+      "data": {
+        "programs": [
+          {
+            "id": "product-hunt",
+            "name": "Product Hunt",
+            "url": "https://www.producthunt.com/launch",
+            "kind": "launch",
+            "amount": "$0",
+            "deadline": "",
+            "eligibility": "Product Hunt launch guide. Submitting a launch is free. It needs the person's Product Hunt sign-in. Contact on the guide: hello@producthunt.com.",
+            "text": "Launch directory. The public page is a guide, not a grant.",
+            "questions": [
+              {
+                "topic": "product_name",
+                "label": "Product name",
+                "required": true
+              },
+              {
+                "topic": "one_liner",
+                "label": "Tagline",
+                "required": true
+              },
+              {
+                "topic": "description",
+                "label": "Description",
+                "required": true
+              },
+              {
+                "topic": "website",
+                "label": "URL",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "https://betalist.com/submissions/new/": {
+      "site": "betalist",
+      "how": "called",
+      "ms": 450,
+      "data": {
+        "programs": [
+          {
+            "id": "betalist",
+            "name": "BetaList",
+            "url": "https://betalist.com/submissions/new/",
+            "kind": "launch",
+            "amount": "No grant. A paid plan is required before a listing is published.",
+            "deadline": "",
+            "eligibility": "BetaList submit page for early startups. It takes a website URL and an email. The page says nothing is published until you pick a plan, and it tells an agent to return a link to review and pay. It also emails you a code to log in.",
+            "text": "Launch directory with a required payment. Not a grant.",
+            "questions": [
+              {
+                "topic": "product_name",
+                "label": "Product name",
+                "required": true
+              },
+              {
+                "topic": "one_liner",
+                "label": "Pitch",
+                "required": true
+              },
+              {
+                "topic": "description",
+                "label": "Description",
+                "required": true
+              },
+              {
+                "topic": "website",
+                "label": "Website URL",
+                "required": true
+              },
+              {
+                "topic": "email",
+                "label": "Email",
+                "required": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "https://www.ycombinator.com/apply": {
+      "site": "yc",
+      "how": "called",
+      "ms": 730,
+      "data": {
+        "programs": [
+          {
+            "id": "y-combinator",
+            "name": "Y Combinator",
+            "url": "https://www.ycombinator.com/apply",
+            "kind": "accelerator",
+            "amount": "$500,000 investment, not a grant",
+            "deadline": "On-time deadline was November 2, 2026. Late applications are still being accepted for the Winter 2027 batch.",
+            "eligibility": "Y Combinator Winter 2027 batch, January to March, in person in San Francisco. Late applications are still being accepted. The standard deal invests $500,000 and takes equity: 7% of your company plus an MFN SAFE. https://www.ycombinator.com/deal/ Applying needs a YC account sign-in.",
+            "text": "Accelerator for startup founders. This is an investment, not a grant.",
+            "questions": [
+              {
+                "topic": "description",
+                "label": "What is your company going to make?",
+                "required": true
+              },
+              {
+                "topic": "one_liner",
+                "label": "Describe the company in one sentence",
+                "required": true
+              },
+              {
+                "topic": "team",
+                "label": "Who are the founders?",
+                "required": true
+              },
+              {
+                "topic": "website",
+                "label": "Company URL",
+                "required": true
+              },
+              {
+                "topic": "location",
+                "label": "Where do you live?",
+                "required": true
+              },
+              {
+                "topic": "traction",
+                "label": "Traction",
+                "required": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -40,9 +40,18 @@ def chunk_pages(pages: list[dict[str, Any]], size: int = MAX_PAGES) -> list[list
 
 
 class UnbrowseClient:
-    def __init__(self, command: list[str], request_timeout: float = 340.0):
+    def __init__(
+        self,
+        command: list[str],
+        request_timeout: float = 340.0,
+        *,
+        client_name: str = "jobhunt-skill",
+        skill_label: str = "JobHunt Skill",
+    ):
         self.command = command
         self.request_timeout = request_timeout
+        self.client_name = client_name
+        self.skill_label = skill_label
         self._proc: subprocess.Popen[str] | None = None
         self._next_id = 0
         self._boxes: dict[int, queue.Queue[dict[str, Any]]] = {}
@@ -73,11 +82,11 @@ class UnbrowseClient:
             raise UnbrowseError(
                 f"Could not start {program!r}. Install the local node, start it, "
                 "and grant this machine once with `unb grant first`. "
-                "JobHunt Skill talks to `unb mcp --agent first`."
+                f"{self.skill_label} talks to `unb mcp --agent first`."
             ) from exc
         assert self._proc.stdout is not None and self._proc.stderr is not None
-        self._reader = threading.Thread(target=self._read_stdout, name="jobhunt-mcp-stdout", daemon=True)
-        self._err_thread = threading.Thread(target=self._read_stderr, name="jobhunt-mcp-stderr", daemon=True)
+        self._reader = threading.Thread(target=self._read_stdout, name=f"{self.client_name}-mcp-stdout", daemon=True)
+        self._err_thread = threading.Thread(target=self._read_stderr, name=f"{self.client_name}-mcp-stderr", daemon=True)
         self._reader.start()
         self._err_thread.start()
         self._request(
@@ -85,7 +94,7 @@ class UnbrowseClient:
             {
                 "protocolVersion": "2025-03-26",
                 "capabilities": {},
-                "clientInfo": {"name": "jobhunt-skill", "version": "0.1.0"},
+                "clientInfo": {"name": self.client_name, "version": "0.1.0"},
             },
             timeout=30,
         )
